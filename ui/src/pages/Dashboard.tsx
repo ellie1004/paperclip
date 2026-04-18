@@ -21,6 +21,7 @@ import { timeAgo } from "../lib/timeAgo";
 import { cn, formatCents } from "../lib/utils";
 import { Bot, CircleDot, DollarSign, ShieldCheck, LayoutDashboard, PauseCircle } from "lucide-react";
 import { ActiveAgentsPanel } from "../components/ActiveAgentsPanel";
+import { TeamRoster } from "../components/TeamRoster";
 import { ChartCard, RunActivityChart, PriorityChart, IssueStatusChart, SuccessRateChart } from "../components/ActivityCharts";
 import { PageSkeleton } from "../components/PageSkeleton";
 import type { Agent, Issue } from "@paperclipai/shared";
@@ -185,8 +186,44 @@ export function Dashboard() {
 
   const hasNoAgents = agents !== undefined && agents.length === 0;
 
+  const company = companies.find((c) => c.id === selectedCompanyId);
+
   return (
     <div className="space-y-6">
+      {/* Company hero header */}
+      {company && (
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-indigo-50 via-fuchsia-50 to-amber-50 p-5 shadow-sm dark:from-indigo-500/10 dark:via-fuchsia-500/10 dark:to-amber-500/10">
+          <div className="pointer-events-none absolute -top-12 -right-12 size-44 rounded-full bg-gradient-to-br from-fuchsia-300/40 to-amber-300/40 blur-2xl dark:from-fuchsia-500/20 dark:to-amber-500/20" />
+          <div className="pointer-events-none absolute -bottom-16 -left-10 size-52 rounded-full bg-gradient-to-tr from-indigo-300/40 to-cyan-300/40 blur-2xl dark:from-indigo-500/20 dark:to-cyan-500/20" />
+          <div className="relative flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4 min-w-0">
+              <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl shadow-md ring-2 ring-white/80 dark:bg-background/90 dark:ring-border">
+                <span aria-hidden>🏢</span>
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  AI Agent Company
+                </div>
+                <h1 className="truncate text-2xl font-semibold leading-tight">
+                  {company.name}
+                </h1>
+                {company.description && (
+                  <p className="mt-0.5 line-clamp-1 text-sm text-muted-foreground">
+                    {company.description}
+                  </p>
+                )}
+              </div>
+            </div>
+            <div className="hidden shrink-0 items-center gap-2 sm:flex">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/60 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+                <span className="size-1.5 rounded-full bg-emerald-500" />
+                운영중
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
       {error && <p className="text-sm text-destructive">{error.message}</p>}
 
       {hasNoAgents && (
@@ -205,6 +242,8 @@ export function Dashboard() {
           </button>
         </div>
       )}
+
+      <TeamRoster companyId={selectedCompanyId!} />
 
       <ActiveAgentsPanel companyId={selectedCompanyId!} />
 
