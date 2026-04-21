@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm --filter @paperclipai/ui build",
+  "installCommand": "pnpm install --frozen-lockfile=false",
+  "outputDirectory": "ui/dist",
+  "framework": null,
+  "build": {
+    "env": {
+      "VITE_USE_MOCK": "1"
+    }
+  },
+  "rewrites": [
+    { "source": "/((?!assets|mockServiceWorker\\.js|favicon|apple-touch-icon|site\\.webmanifest|.*\\.png|.*\\.svg|.*\\.ico).*)", "destination": "/index.html" }
+  ]
+}
